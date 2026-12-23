@@ -3,7 +3,9 @@
 import { useState } from 'react';
 
 type Props = {
-  name: string;
+  name?: string;
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   placeholder?: string;
   required?: boolean;
   minLength?: number;
@@ -19,6 +21,8 @@ type Props = {
  */
 export function PasswordInput({
   name,
+  value,
+  onChange,
   placeholder,
   required,
   minLength,
@@ -31,6 +35,8 @@ export function PasswordInput({
     <div className={`relative ${wrapperClassName}`}>
       <input
         name={name}
+        value={value}
+        onChange={onChange}
         type={show ? 'text' : 'password'}
         required={required}
         minLength={minLength}

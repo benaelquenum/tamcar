@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { CheckIcon } from '@/components/Icon';
+import { PasswordInput } from '@/components/PasswordInput';
 import { supabaseBrowser } from '@/lib/supabase-browser';
 
 /**
@@ -62,16 +63,14 @@ export function ChangePassword() {
   return (
     <form onSubmit={submit} className="space-y-md rounded-xl border border-neutral-200 bg-white p-lg shadow-sm">
       <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">Nouveau mot de passe</p>
-      <input
-        type="password"
+      <PasswordInput
         autoComplete="new-password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         placeholder="Nouveau mot de passe (8 caractères minimum)"
         className={input}
       />
-      <input
-        type="password"
+      <PasswordInput
         autoComplete="new-password"
         value={confirm}
         onChange={(e) => setConfirm(e.target.value)}

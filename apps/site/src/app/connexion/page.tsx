@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Road } from '@/components/anim/Road';
 import { TrafficLight } from '@/components/anim/TrafficLight';
 import { Wheel } from '@/components/anim/Wheel';
+import { PasswordInput } from '@/components/PasswordInput';
 import { CLIENT_APP_URL, CONTACT_EMAIL, DRIVER_APP_URL } from '@/lib/config';
 import { signInAction } from './actions';
 import { SubmitButton } from './SubmitButton';
@@ -76,12 +77,12 @@ export default function LoginPage({ searchParams }: { searchParams: { erreur?: s
             </label>
             <label className="block">
               <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">Mot de passe</span>
-              <input
+              <PasswordInput
                 name="password"
-                type="password"
                 required
                 autoComplete="current-password"
-                className="mt-xs w-full rounded-xl bg-neutral-100 px-lg py-md text-base text-neutral-900 ring-1 ring-neutral-200 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                wrapperClassName="mt-xs"
+                className="w-full rounded-xl bg-neutral-100 px-lg py-md text-base text-neutral-900 ring-1 ring-neutral-200 focus:outline-none focus:ring-2 focus:ring-primary-500"
               />
             </label>
             <SubmitButton>Me connecter</SubmitButton>
